@@ -1,0 +1,63 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+packages/
+*.nupkg
+.vs/
+*.DotSettings.user
+*.log
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# NuGet
+*.nuget.props
+*.nuget.targets
+.nuget/
+*.nupkg
+project.assets.json
+
+# ASP.NET Core
+appsettings.*.local.json
+wwwroot/
+npm-debug.log
+
+# Secrets
+appsettings.*.local.json
+**/appsettings.Secrets.json
+
+# Docs (tracked separately outside repo)
+*.md
+!README.md
+
+# Sisyphus
+.sisyphus/
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# IDE
+.idea/
+*.sln.iml
+.vscode/
+*.tmp
+*~
