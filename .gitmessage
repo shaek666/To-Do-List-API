@@ -1,0 +1,9 @@
+feat: implement auth controller, program.cs wiring, task service skeleton
+
+- AuthController: POST register (201) and POST login (200) with JWT token response
+- Program.cs: EF Core + PostgreSQL, AuthService DI, JWT bearer auth config,
+  controllers, middleware pipeline (auth → authorization → map controllers)
+- ITaskService: 5-method interface (CRUD + paginated list)
+- TaskService: class skeleton with MapToResponse helper
+- AppSettings: connection string for PostgreSQL
+- .gitignore: add .omo/, *.md (except README.md), .sisyphus/
