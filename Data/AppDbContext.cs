@@ -1,5 +1,5 @@
-using Microsoft.EntityFrameworkCore;
 using ToDoList.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace ToDoList.Data;
 

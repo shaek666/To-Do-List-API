@@ -1,6 +1,6 @@
-using Microsoft.AspNetCore.Mvc;
-using ToDoList.Dtos.Auth;
 using ToDoList.Services;
+using ToDoList.Dtos.Auth;
+using Microsoft.AspNetCore.Mvc;
 
 namespace ToDoList.Controllers;
 [ApiController]
@@ -8,15 +8,15 @@ namespace ToDoList.Controllers;
 public class AuthController : ControllerBase
 {
     private readonly IAuthService _authService;
-    public AuthController (IAuthService authService)
+    public AuthController(IAuthService authService)
     {
         _authService = authService;
     }
 
     [HttpPost("register")]
-    public async Task<IActionResult> Register([FromBody] RegisterRequest request)
+    public async Task<IActionResult> Register([FromBody] RegisterRequest request, CancellationToken ct)
     {
-        var user = await _authService.RegisterAsync(request);
+        var user = await _authService.RegisterAsync(request, ct);
         var (token, expiresAt) = _authService.GenerateToken(user);
         var response = new LoginResponse
         {
@@ -29,9 +29,9 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("login")]
-    public async Task<IActionResult> Login([FromBody] LoginRequest request)
+    public async Task<IActionResult> Login([FromBody] LoginRequest request, CancellationToken ct)
     {
-        var response = await _authService.LoginAsync(request);
+        var response = await _authService.LoginAsync(request, ct);
 
         return Ok(response);
     }

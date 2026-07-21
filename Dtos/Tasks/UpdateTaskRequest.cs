@@ -1,5 +1,5 @@
-using System.ComponentModel.DataAnnotations;
 using ToDoList.Models;
+using System.ComponentModel.DataAnnotations;
 
 namespace ToDoList.Dtos.Tasks;
 

@@ -1,13 +1,12 @@
-using System.IdentityModel.Tokens.Jwt;
-using System.Security.Authentication;
-using System.Security.Claims;
 using System.Text;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.IdentityModel.Tokens;
 using ToDoList.Data;
-using ToDoList.Dtos.Auth;
-using ToDoList.Exceptions;
 using ToDoList.Models;
+using ToDoList.Dtos.Auth;
+using System.Security.Claims;
+using Microsoft.EntityFrameworkCore;
+using System.Security.Authentication;
+using Microsoft.IdentityModel.Tokens;
+using System.IdentityModel.Tokens.Jwt;
 
 namespace ToDoList.Services;
 public class AuthService : IAuthService
@@ -43,24 +42,29 @@ public class AuthService : IAuthService
         return (new JwtSecurityTokenHandler().WriteToken(token), expiresAt);
 }
 
-    public async Task<User> RegisterAsync(RegisterRequest request)
+    public async Task<User> RegisterAsync(RegisterRequest request, CancellationToken ct = default)
     {
-            var user = new User
-            {
-                Id = Guid.NewGuid(),
-                Username = request.Username,
-                Email = request.Email,
-                PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.Password),
-                CreatedAt = DateTime.UtcNow
-            };
-            _db.Users.Add(user);
-            await _db.SaveChangesAsync();
-            return user;
+        if (await _db.Users.AnyAsync(u => u.Username == request.Username, ct))
+            throw new InvalidOperationException("Username is already taken.");
+        if (await _db.Users.AnyAsync(u => u.Email == request.Email, ct))
+            throw new InvalidOperationException("Email is already registered.");
+
+        var user = new User
+        {
+            Id = Guid.NewGuid(),
+            Username = request.Username,
+            Email = request.Email,
+            PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.Password),
+            CreatedAt = DateTime.UtcNow
+        };
+        _db.Users.Add(user);
+        await _db.SaveChangesAsync(ct);
+        return user;
     }
 
-    public async Task<LoginResponse> LoginAsync(LoginRequest request)
+    public async Task<LoginResponse> LoginAsync(LoginRequest request, CancellationToken ct = default)
     {
-            var user = await _db.Users.FirstOrDefaultAsync(u => u.Username == request.Username);
+            var user = await _db.Users.FirstOrDefaultAsync(u => u.Username == request.Username, ct);
             if (user is null) throw new InvalidCredentialException();
 
             bool valid = BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash);

@@ -1,6 +1,73 @@
-@To_Do_List_API_HostAddress = http://localhost:5265
+@baseUrl = http://localhost:5265
 
-GET {{To_Do_List_API_HostAddress}}/weatherforecast/
-Accept: application/json
+### 1. Register a new user
+# @name register
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
 
-###
+{
+  "username": "testuser",
+  "email": "test@example.com",
+  "password": "Password123!"
+}
+
+### 2. Login
+# @name login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "Password123!"
+}
+
+### 3. Create a task
+# @name createTask
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.$.token}}
+
+{
+  "title": "Buy groceries",
+  "description": "Milk, eggs, bread, and butter"
+}
+
+### 4. Create another task
+# @name createTask2
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.$.token}}
+
+{
+  "title": "Finish homework"
+}
+
+### 5. Get all tasks (paginated)
+GET {{baseUrl}}/api/tasks?Page=1&PerPage=20
+Authorization: Bearer {{login.response.body.$.token}}
+
+### 6. Get tasks filtered by status
+GET {{baseUrl}}/api/tasks?Status=Pending&Page=1&PerPage=20
+Authorization: Bearer {{login.response.body.$.token}}
+
+### 7. Search tasks
+GET {{baseUrl}}/api/tasks?Search=groceries&Page=1&PerPage=20
+Authorization: Bearer {{login.response.body.$.token}}
+
+### 8. Get task by ID
+GET {{baseUrl}}/api/tasks/{{createTask.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.token}}
+
+### 9. Update task (PATCH)
+PATCH {{baseUrl}}/api/tasks/{{createTask.response.body.$.id}}
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.$.token}}
+
+{
+  "title": "Buy groceries and snacks",
+  "status": "InProgress"
+}
+
+### 10. Delete task
+DELETE {{baseUrl}}/api/tasks/{{createTask2.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.token}}

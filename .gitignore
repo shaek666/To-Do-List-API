@@ -42,13 +42,6 @@ npm-debug.log
 appsettings.*.local.json
 **/appsettings.Secrets.json
 
-# Docs (tracked separately outside repo)
-*.md
-!README.md
-
-# Sisyphus
-.sisyphus/
-
 # OS
 .DS_Store
 Thumbs.db
@@ -61,6 +54,3 @@ Thumbs.db
 .vscode/
 *.tmp
 *~
-
-# Extras
-.omo/
